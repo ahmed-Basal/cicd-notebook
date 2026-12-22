@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --desk-bg: #ebe5d9;
+  --desk-grid: #ddd4c3;
+  --paper-bg: #fbf8f1;
+  --paper-dot: #d6cbb8;
+  --paper-border: #d8cbb8;
+  --paper-surface: rgba(255, 255, 255, 0.86);
+  --paper-surface-border: #e5dccb;
+  --ink-primary: #1e293b;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-blue: #1d4ed8;
+  --ink-red: #be123c;
+  --ink-green: #047857;
+  --ink-purple: #6d28d9;
+  --margin-line: rgba(225, 29, 72, 0.22);
+  --sticky-bg: #fef9c3;
+  --sticky-border: #eab308;
+  --sticky-shadow: rgba(202, 138, 4, 0.22);
+  --code-bg: #111827;
+  --code-header: #1f2937;
+  --code-border: #374151;
+  --sketch-stroke: #1e293b;
+  --sketch-shadow: rgba(30, 41, 59, 0.18);
+  --hl-yellow: rgba(254, 240, 138, 0.82);
+  --hl-mint: rgba(167, 243, 208, 0.78);
+  --hl-rose: rgba(254, 205, 211, 0.78);
+  --hl-sky: rgba(186, 230, 253, 0.8);
+}
+
+.dark-notebook {
+  --desk-bg: #0b0e14;
+  --desk-grid: #161b26;
+  --paper-bg: #141923;
+  --paper-dot: #263042;
+  --paper-border: #2a3446;
+  --paper-surface: rgba(26, 33, 46, 0.92);
+  --paper-surface-border: #2e3a4e;
+  --ink-primary: #e8eef7;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --ink-blue: #60a5fa;
+  --ink-red: #fb7185;
+  --ink-green: #34d399;
+  --ink-purple: #c084fc;
+  --margin-line: rgba(251, 113, 133, 0.24);
+  --sticky-bg: #2c2614;
+  --sticky-border: #ca8a04;
+  --sticky-shadow: rgba(0, 0, 0, 0.45);
+  --code-bg: #0b0f17;
+  --code-header: #161d2b;
+  --code-border: #283347;
+  --sketch-stroke: #cbd5e1;
+  --sketch-shadow: rgba(0, 0, 0, 0.55);
+  --hl-yellow: rgba(202, 138, 4, 0.34);
+  --hl-mint: rgba(16, 185, 129, 0.28);
+  --hl-rose: rgba(225, 29, 72, 0.28);
+  --hl-sky: rgba(14, 165, 233, 0.28);
+}
+
+/* Font switching modes */
+.font-mode-notebook {
+  --font-body: var(--font-ibm-arabic), "Segoe UI", Tahoma, sans-serif;
+  --font-heading: var(--font-marhey), var(--font-cairo), sans-serif;
+  --font-hand-en: var(--font-patrick), "Comic Sans MS", cursive;
+}
+
+.font-mode-clean {
+  --font-body: var(--font-cairo), var(--font-ibm-arabic), sans-serif;
+  --font-heading: var(--font-cairo), sans-serif;
+  --font-hand-en: var(--font-cairo), sans-serif;
+}
+
+.font-mode-hand {
+  --font-body: var(--font-marhey), var(--font-ibm-arabic), sans-serif;
+  --font-heading: var(--font-marhey), sans-serif;
+  --font-hand-en: var(--font-patrick), cursive;
+}
+
+body {
+  background-color: var(--desk-bg);
+  background-image:
+    linear-gradient(to right, var(--desk-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--desk-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-hand-en {
+  font-family: var(--font-hand-en);
+}
+
+.font-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Dot-grid notebook sheet */
+.notebook-paper {
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  border: 2px solid var(--paper-border);
+  box-shadow:
+    0 20px 50px -20px rgba(15, 23, 42, 0.28),
+    -8px 10px 0 -2px var(--paper-bg),
+    -8px 10px 0 0 var(--paper-border),
+    -15px 18px 0 -4px var(--paper-bg),
+    -15px 18px 0 -2px var(--paper-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.notebook-card {
+  background: var(--paper-surface);
+  border: 1.5px solid var(--paper-surface-border);
+  backdrop-filter: blur(4px);
+}
+
+/* Excalidraw sketchy boxes */
+.sketch-box {
+  border: 2px solid var(--sketch-stroke);
+  border-radius: 14px 4px 16px 6px / 6px 14px 5px 15px;
+  box-shadow: 4px 4px 0 0 var(--sketch-shadow);
+}
+
+.sketch-pill {
+  border: 2px solid var(--sketch-stroke);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+.sticky-note {
+  background: var(--sticky-bg);
+  border: 1.5px solid var(--sticky-border);
+  box-shadow: 4px 5px 0 0 var(--sticky-shadow);
+  transform: rotate(-0.45deg);
+}
+
+/* Highlighter strokes */
+.hl-yellow {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-yellow) 3%,
+    var(--hl-yellow) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-mint {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-mint) 3%,
+    var(--hl-mint) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-rose {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-rose) 3%,
+    var(--hl-rose) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-sky {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-sky) 3%,
+    var(--hl-sky) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+/* Page flip entrance animation */
+@keyframes pageTurnNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-5deg) translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes pageTurnPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(5deg) translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+}
+
+.animate-page-next {
+  animation: pageTurnNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-prev {
+  animation: pageTurnPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Spiral binding rings on desktop */
+.spiral-ring {
+  width: 24px;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #cbd5e1 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
